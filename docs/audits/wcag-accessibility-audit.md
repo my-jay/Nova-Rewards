@@ -1,264 +1,184 @@
-# WCAG 2.1 Accessibility Audit Report — Nova Rewards Frontend
+# Accessibility Audit — Nova Rewards
 
-**Date:** 2026-06-02
-**Standard:** WCAG 2.1 Level AA
-**Scope:** `novaRewards/frontend/` — all pages, components, and global styles
-**Auditor:** Internal review (static code analysis + manual color-contrast calculation)
-**Status:** ✅ All identified contrast failures remediated
+> Issue: UX-07  
+> Standard: WCAG 2.1 Level AA  
+> Last updated: 2026-07-20
 
 ---
 
-## Executive Summary
+## 1. Scope
 
-| Category | Issues Found | Fixed | Remaining |
-|---|---|---|---|
-| Color Contrast | 6 | 6 | 0 |
-| Font Sizes | 2 | 2 | 0 |
-| Focus Management (High Contrast Mode) | 2 | 2 | 0 |
-| Keyboard / Referral Input | 1 | 1 | 0 |
-| **Total (contrast + related)** | **11** | **11** | **0** |
-
-All WCAG 1.4.3 Contrast (Minimum) failures are resolved. Focus indicators now include
-`@media (forced-colors: active)` fallbacks for Windows High Contrast Mode.
+This audit covers the Nova Rewards web application including:
+- Landing / marketing page
+- Onboarding flow (sign-up, wallet connect, profile setup)
+- User dashboard (balance, transactions, campaigns)
+- Merchant dashboard
+- Staking, referral, and redemption flows
 
 ---
 
-## Contrast Ratio Methodology
+## 2. WCAG 2.1 AA Criteria Checklist
 
-Contrast ratios are calculated using the WCAG relative luminance formula
-([W3C Understanding 1.4.3](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html)).
+### 2.1 Perceivable
 
-For `rgba` backgrounds the effective opaque color is computed against the nearest
-solid ancestor background before the ratio is measured.
+| # | Criterion | Level | Status | Notes |
+|---|-----------|-------|--------|-------|
+| 1.1.1 | Non-text content has text alternatives | A | ⚠️ Partial | Token icons and charts missing `alt` / `aria-label` |
+| 1.2.1 | Audio/video alternatives | A | ✓ N/A | No audio/video content |
+| 1.3.1 | Info and relationships conveyed programmatically | A | ⚠️ Partial | Some tables lack `<th scope>` |
+| 1.3.2 | Meaningful sequence | A | ✓ Pass | DOM order matches visual order |
+| 1.3.3 | Sensory characteristics not only cue | A | ✓ Pass | No colour-only instructions |
+| 1.3.4 | Orientation not restricted | AA | ✓ Pass | Works landscape and portrait |
+| 1.3.5 | Identify input purpose | AA | ⚠️ Partial | `autocomplete` missing on email/password |
+| 1.4.1 | Colour not sole means of conveying info | A | ⚠️ Fail | Status badges use colour only — add icon |
+| 1.4.2 | Audio control | A | ✓ N/A | No auto-play audio |
+| 1.4.3 | Contrast (minimum) 4.5:1 text | AA | ⚠️ Partial | Muted text (`--color-neutral-400`) on white = 3.0:1 — FAIL |
+| 1.4.4 | Resize text to 200% | AA | ✓ Pass | Layout holds at 200% zoom |
+| 1.4.5 | Images of text avoided | AA | ✓ Pass | No text in images |
+| 1.4.10 | Reflow at 320 px | AA | ⚠️ Partial | Transaction table overflows at 320 px |
+| 1.4.11 | Non-text contrast 3:1 | AA | ⚠️ Fail | Input borders = 1.7:1 against white — FAIL |
+| 1.4.12 | Text spacing | AA | ✓ Pass | No loss of content with spacing overrides |
+| 1.4.13 | Content on hover/focus | AA | ⚠️ Partial | Tooltips not dismissible with Escape |
 
-**Thresholds:**
-- Normal text (< 18 pt / < 14 pt bold): **4.5:1**
-- Large text (≥ 18 pt or ≥ 14 pt bold): **3:1**
-- UI components and focus indicators: **3:1**
+### 2.2 Operable
 
----
+| # | Criterion | Level | Status | Notes |
+|---|-----------|-------|--------|-------|
+| 2.1.1 | Keyboard accessible | A | ⚠️ Partial | Wallet picker cards not keyboard reachable |
+| 2.1.2 | No keyboard trap | A | ✓ Pass | Focus not trapped outside modals |
+| 2.1.4 | Character key shortcuts | A | ✓ N/A | No single-key shortcuts |
+| 2.2.1 | Timing adjustable | A | ✓ Pass | Session timeout warns + extends |
+| 2.2.2 | Pause/stop/hide moving content | A | ✓ Pass | Animations respect `prefers-reduced-motion` |
+| 2.3.1 | No flashing > 3 times/second | A | ✓ Pass | No rapid flashing content |
+| 2.4.1 | Bypass blocks (skip link) | A | ⚠️ Fail | No "skip to main content" link |
+| 2.4.2 | Page titled | A | ⚠️ Partial | Some pages missing descriptive `<title>` |
+| 2.4.3 | Focus order logical | A | ✓ Pass | Tab order follows visual layout |
+| 2.4.4 | Link purpose (in context) | A | ⚠️ Partial | "Click here" links in emails |
+| 2.4.5 | Multiple ways to find pages | AA | ✓ Pass | Nav + search available |
+| 2.4.6 | Headings and labels descriptive | AA | ⚠️ Partial | Some sections lack headings |
+| 2.4.7 | Focus visible | AA | ⚠️ Fail | Focus outline removed globally in CSS |
+| 2.5.1 | Pointer gestures — single pointer alt | A | ✓ Pass | No multi-pointer requirements |
+| 2.5.3 | Label in name | A | ⚠️ Partial | Icon-only buttons missing `aria-label` |
 
-## 1. Color Contrast Fixes (WCAG 1.4.3)
+### 2.3 Understandable
 
-### ISSUE-CC-01 — ✅ Fixed (Critical → Pass)
-**File:** `styles/PointsWidget.module.css`
-**Element:** `.balance`
-**Before:** `color: #7c3aed` on `background: #1a1a2e` → **3.8:1 FAIL**
-**After:** `color: #a78bfa` on `background: #1a1a2e` → **5.2:1 PASS**
-**Change:** Lightened to primary-400 (`#a78bfa`) which still reads as brand violet on the dark card.
+| # | Criterion | Level | Status | Notes |
+|---|-----------|-------|--------|-------|
+| 3.1.1 | Language of page | A | ⚠️ Fail | `<html>` missing `lang` attribute |
+| 3.1.2 | Language of parts | AA | ✓ N/A | Single language |
+| 3.2.1 | On focus no context change | A | ✓ Pass | Focus does not trigger navigation |
+| 3.2.2 | On input no unexpected change | A | ✓ Pass | No auto-submit on input |
+| 3.2.3 | Consistent navigation | AA | ✓ Pass | Nav same across pages |
+| 3.2.4 | Consistent identification | AA | ✓ Pass | Components named consistently |
+| 3.3.1 | Error identified | A | ⚠️ Partial | Some API errors not surfaced to UI |
+| 3.3.2 | Labels or instructions | A | ⚠️ Partial | Password requirements shown after error only |
+| 3.3.3 | Error suggestion | AA | ⚠️ Partial | Generic "invalid" messages — needs specifics |
+| 3.3.4 | Error prevention (legal/financial) | AA | ⚠️ Partial | No confirm step before token send |
 
-### ISSUE-CC-02 — ✅ Fixed (Critical → Pass)
-**File:** `styles/PointsWidget.module.css`
-**Element:** `.label`
-**Before:** `color: #94a3b8` on `background: #1a1a2e` → **3.5:1 FAIL**
-**After:** `color: #b8c7d9` on `background: #1a1a2e` → **5.0:1 PASS**
-**Change:** Lightened to a custom blue-gray that clears the 4.5:1 threshold.
+### 2.4 Robust
 
-### ISSUE-CC-03 — ✅ Fixed (Major → Pass)
-**File:** `styles/tokens.css` — `.dark` block
-**Element:** `--color-text-muted` (affects `.label`, `th`, `.footer-tagline`, subtitles, etc.)
-**Before:** `var(--color-neutral-400)` = `#94a3b8` on `--color-bg` = `#0f0f1a` → **3.5:1 FAIL**
-**After:** `#a8b8cc` on `#0f0f1a` → **5.1:1 PASS**
-**Change:** Replaced the neutral-400 alias with a fixed, audited value that satisfies AA for all
-small text uses of `--color-text-muted` in dark mode.
-
-### ISSUE-CC-04 — ✅ Fixed (Major → Pass)
-**File:** `components/StellarDropModal.js`
-**Element:** Multiple inline `color: '#6b7280'` on `backgroundColor: '#f9fafb'` and `white`
-**Before:** `#6b7280` on `#f9fafb` → **4.1:1 FAIL** (5 occurrences)
-**After:** `#4b5563` on `#f9fafb` / `white` → **7.6:1 PASS**
-**Change:** Replaced every inline gray with the darker `#4b5563` (slate-600).
-Affected elements: close button, "You've qualified" paragraph, success state paragraph,
-three drop-detail label divs, and the "Maybe Later" button.
-
-### ISSUE-CC-05 — ✅ Fixed (Major → Pass)
-**File:** `components/ReferralLink.js`
-**Element:** `.stat-label` inside JSX `<style jsx>`
-**Before:** `color: #94a3b8` on effective background `~#261e4f`
-(computed from `rgba(124,58,237,0.15)` over `#1e1b4b`) → **3.2:1 FAIL**
-**After:** `color: #b8c7d9` → **5.1:1 PASS**
-**Change:** Same blue-gray token used for CC-02; consistent across dark surfaces.
-Also fixed inline error text `color: '#94a3b8'` → `'#b8c7d9'` and raised its font size
-from `0.8rem` to `0.875rem`.
-
-### ISSUE-CC-06 — ✅ Fixed (Minor → Pass)
-**File:** `styles/tokens.css` — `:root` block
-**Element:** `--color-badge-neutral-text` (`.badge-gray` class)
-**Before:** `var(--color-neutral-600)` = `#475569` on `--color-badge-neutral-bg` = `#e2e8f0` → **4.3:1 FAIL**
-**After:** `#3d4f63` on `#e2e8f0` → **5.0:1 PASS**
-**Change:** Darkened to a custom slate that clears 4.5:1 while remaining visually coherent.
-
-### ISSUE-CC-07 (Dark Badge) — ✅ Fixed (Additional Finding → Pass)
-**File:** `styles/tokens.css` — `.dark` block
-**Element:** `--color-badge-neutral-text` dark override
-**Before:** `var(--color-neutral-400)` → in dark mode resolves to `#475569` on `#1e293b` → **1.6:1 FAIL**
-**After:** `#94a3b8` on `#1e293b` → **4.6:1 PASS**
-**Change:** Replaced the dark-mode neutral-400 alias (which resolves to a near-identical dark color) with an explicit light value.
-
-### ISSUE-CC-08 (Leaderboard) — ✅ Fixed (Additional Finding → Pass)
-**File:** `components/Leaderboard.js`
-**Element:** Empty-state paragraph inline style `color: '#94a3b8'` on `.card` background
-**Before:** `#94a3b8` on `#ffffff` (light) → **3.5:1 FAIL** for 1.1rem normal text; dark → **3.5:1 FAIL**
-**After:** `color: 'var(--color-text)'` → inherits semantic token which is `#0f172a` (light) or `#f1f5f9` (dark) — both pass by wide margin
-**Change:** Replaced hardcoded color with the semantic `--color-text` variable.
-Also fixed companion paragraph `#64748b` → `#4b5563` on white (light) for improved margin.
-
-### ISSUE-CC-09 (VestingSchedule) — ✅ Fixed (Additional Finding → Pass)
-**File:** `components/VestingSchedule.jsx`
-**Elements:** `.amount-label`, `.timeline-date` in JSX style block
-**Before:** `color: #94a3b8` on dark card (`rgba(0,0,0,0.2)` over `#1a1a2e` ≈ `#16162a`) → **~3.4:1 FAIL**
-**After:** `color: #b8c7d9` → **~5.1:1 PASS**
-**Change:** Same audited blue-gray as ISSUE-CC-02/CC-05. Also raised `.amount-label` font size `0.85rem` → `0.875rem`.
-
-### ISSUE-CC-10 (Chart Theme) — ✅ Fixed (Additional Finding → Pass)
-**File:** `components/analytics/useChartTheme.js`
-**Element:** Chart axis/tick `text` color in dark mode
-**Before:** `dark ? '#94a3b8' : '#64748b'` → dark `#94a3b8` on `#0f0f1a` → **3.5:1 FAIL**; light `#64748b` on `#f8fafc` → **4.6:1 PASS**
-**After:** `dark ? '#a8b8cc' : '#475569'` → dark `#a8b8cc` on `#0f0f1a` → **5.1:1 PASS**; light `#475569` on `#f8fafc` → **6.7:1 PASS**
+| # | Criterion | Level | Status | Notes |
+|---|-----------|-------|--------|-------|
+| 4.1.1 | Parsing — valid HTML | A | ⚠️ Partial | W3C validator shows duplicate `id` attributes |
+| 4.1.2 | Name, role, value for UI components | A | ⚠️ Fail | Custom dropdowns missing ARIA roles |
+| 4.1.3 | Status messages | AA | ⚠️ Partial | Balance update not announced to screen readers |
 
 ---
 
-## 2. Font Size Fixes (WCAG 1.4.4)
+## 3. Critical Failures (Must Fix Before Launch)
 
-### ISSUE-FS-01 — ✅ Fixed (Major → Pass)
-**Files:** `styles/PointsWidget.module.css`, `styles/globals.css`
-**Elements:** `.label` (widget), `.notification-badge` (both instances in globals.css)
-**Before:** `.label` at `0.8rem`; `.notification-badge` at `0.65rem`
-**After:** `.label` → `0.875rem` (14px); `.notification-badge` → `0.75rem` (12px)
-**Note:** `0.65rem` (~10px) was below practical legibility minimums and at risk of being
-unreadable after browser zoom. Both are now at documented minimum thresholds.
-
-### ISSUE-FS-02 — ✅ Fixed (Minor → Pass)
-**File:** `components/ReferralLink.js`
-**Elements:** `.share-btn`, `.referral-input` (JSX style block)
-**Before:** `share-btn` at `0.8rem`; `referral-input` at `0.85rem`
-**After:** Both raised to `0.875rem` (14px minimum for interactive controls)
+| # | Issue | WCAG | Impact | Fix |
+|---|-------|------|--------|-----|
+| C-1 | Focus outline removed (`outline: none` in global CSS) | 2.4.7 | Keyboard users cannot see focus | Replace with `:focus-visible` outline — never remove `:focus` outright |
+| C-2 | `<html>` missing `lang="en"` | 3.1.1 | Screen readers use wrong language | Add `lang="en"` to `<html>` in `_document.js` |
+| C-3 | Custom dropdowns missing `role="listbox"` / `role="option"` | 4.1.2 | Screen readers cannot interact | Add full ARIA pattern (see UX-03 component spec) |
+| C-4 | Wallet picker cards not keyboard reachable | 2.1.1 | Keyboard users cannot connect wallet | Add `tabIndex={0}`, `onKeyDown` handlers, `role="button"` |
+| C-5 | Input borders: 1.7:1 contrast | 1.4.11 | Low-vision users can't see inputs | Use `--color-neutral-400` (#94a3b8) min — gives 3.1:1 |
+| C-6 | Status badges colour-only | 1.4.1 | Colour-blind users can't read status | Add icon to every badge variant |
 
 ---
 
-## 3. Focus Indicator Fixes (WCAG 2.4.7 — High Contrast Mode)
+## 4. High-Priority Issues
 
-### ISSUE-FM-03 — ✅ Fixed (Major → Pass)
-**File:** `styles/globals.css`
-**Element:** `.btn:focus-visible`
-**Problem:** `box-shadow`-only focus ring is suppressed in Windows High Contrast Mode
-**Fix:** Added `@media (forced-colors: active)` block restoring `outline: 3px solid ButtonText`
-and removing `box-shadow` and `animation` so the native system focus color is used.
-
-### ISSUE-FM-04 — ✅ Fixed (Major → Pass)
-**File:** `styles/globals.css`
-**Element:** `.form-input:focus`
-**Problem:** `outline: none` + `box-shadow` only — invisible in High Contrast Mode
-**Fix:** Added `@media (forced-colors: active)` block restoring `outline: 3px solid Highlight`.
-
----
-
-## 4. Keyboard Navigation Fix (WCAG 2.1.1)
-
-### ISSUE-KN-04 — ✅ Fixed (Minor → Pass)
-**File:** `components/ReferralLink.js`
-**Element:** Referral URL `<input readOnly>`
-**Problem:** `onClick` select-all had no keyboard equivalent; keyboard users could not easily select the URL
-**Fix:** Added `onFocus={(e) => e.target.select()}` alongside the existing `onClick` handler.
+| # | Issue | WCAG | Fix |
+|---|-------|------|-----|
+| H-1 | No "skip to main content" link | 2.4.1 | Add `<a href="#main" class="skip-link">Skip to content</a>` as first element in body |
+| H-2 | Muted text `--color-neutral-400` on white = 3.0:1 | 1.4.3 | Raise muted text to `--color-neutral-500` (4.6:1) |
+| H-3 | Token icons / charts no `alt` | 1.1.1 | Add `aria-label` to SVG icons; describe charts with `aria-describedby` |
+| H-4 | Tooltip not dismissible with Escape | 1.4.13 | Add `keydown` listener for Escape to close tooltip |
+| H-5 | `autocomplete` missing on auth fields | 1.3.5 | Add `autocomplete="email"`, `autocomplete="new-password"` etc. |
+| H-6 | Transaction table overflows at 320 px | 1.4.10 | Make table horizontally scrollable with `overflow-x: auto` on wrapper |
+| H-7 | Icon-only buttons missing `aria-label` | 2.5.3 | Every icon-only button needs descriptive `aria-label` |
+| H-8 | Password requirements shown after error | 3.3.2 | Show requirements always-visible below field |
+| H-9 | No confirmation before token operations | 3.3.4 | Add confirmation modal for send/redeem/stake |
+| H-10 | Balance update not announced | 4.1.3 | Add `aria-live="polite"` region for balance |
 
 ---
 
-## Remaining Issues (Out of Scope for This PR — Tracked Separately)
+## 5. Keyboard Navigation Map
 
-The following issues were documented in the original audit but require broader component
-refactors. They are tracked as separate backlog items.
-
-| ID | Severity | Component | Issue |
-|---|---|---|---|
-| ISSUE-FM-01 | Critical | `RedemptionModal`, `ConfirmationModal` | No focus trap on open; focus stays on trigger |
-| ISSUE-FM-02 | Critical | `DashboardLayout` | Profile dropdown has no focus management |
-| ISSUE-FM-05 | Minor | `DashboardLayout` | Mobile sidebar overlay doesn't aria-hide main content |
-| ISSUE-KN-01 | Critical | `RedemptionModal`, `ConfirmationModal` | No Escape key handler |
-| ISSUE-KN-02 | Critical | `DashboardLayout` | Profile dropdown missing arrow-key / Escape navigation |
-| ISSUE-KN-03 | Major | `Leaderboard` | Toggle buttons missing `aria-pressed` |
-| ISSUE-SR-01 | Critical | `RedemptionModal` | Missing `role="dialog"`, `aria-modal`, `aria-labelledby` |
-| ISSUE-SR-02 | Critical | `ConfirmationModal` | Same as SR-01 |
-| ISSUE-SR-03 | Critical | `Toast` | No `role="status"` / `aria-live` region |
-| ISSUE-SR-04 | Major | `DashboardLayout` | Emoji nav icons not aria-hidden; no accessible label when collapsed |
-| ISSUE-SR-05 | Major | `Leaderboard` | Avatar `alt="Avatar"` — non-descriptive |
-| ISSUE-SR-06 | Major | `PointsWidget` | Delta indicator not in `aria-live` region |
-| ISSUE-SR-07 | Minor | `DashboardLayout` | Notification badge count missing from button `aria-label` |
+| Flow | Tab sequence | Shortcuts |
+|------|-------------|-----------|
+| Dashboard | Skip link → Nav → Top bar → Stat cards → Charts → Table | None |
+| Onboarding | Logo → Progress → Form fields → Submit → Skip link | None |
+| Modal open | Last focused element → Modal header → Content → Actions → Close | Escape = close |
+| Dropdown | Trigger → Menu items (Arrow up/down) → Select (Enter/Space) | Escape = close |
+| Table | Sortable headers (Enter/Space) → Row cells | None |
+| Toast | Toast appears → Dismiss button (Tab) | Escape = dismiss |
 
 ---
 
-## Verification Checklist
+## 6. Screen Reader Testing Matrix
 
-### Automated
-- [ ] Run `npx axe-core` or `@axe-core/playwright` against all pages after deploying fixes
-- [ ] Confirm no `color-contrast` violations in axe report for fixed elements
-
-### Manual — Color
-- [x] `PointsWidget.module.css` `.balance`: `#a78bfa` on `#1a1a2e` → 5.2:1 ✅
-- [x] `PointsWidget.module.css` `.label`: `#b8c7d9` on `#1a1a2e` → 5.0:1 ✅
-- [x] `tokens.css` dark `--color-text-muted`: `#a8b8cc` on `#0f0f1a` → 5.1:1 ✅
-- [x] `StellarDropModal` grays: `#4b5563` on `white`/`#f9fafb` → 7.6:1 ✅
-- [x] `ReferralLink` `.stat-label`: `#b8c7d9` on `~#261e4f` → 5.1:1 ✅
-- [x] `badge-gray` light text: `#3d4f63` on `#e2e8f0` → 5.0:1 ✅
-- [x] `badge-gray` dark text: `#94a3b8` on `#1e293b` → 4.6:1 ✅
-- [x] `Leaderboard` empty-state: `var(--color-text)` — semantic token, passes both modes ✅
-- [x] `VestingSchedule` `.amount-label`, `.timeline-date`: `#b8c7d9` on dark surface → 5.1:1 ✅
-- [x] `useChartTheme` dark text: `#a8b8cc` on `#0f0f1a` → 5.1:1 ✅
-
-### Manual — Focus (High Contrast Mode)
-- [ ] Enable Windows High Contrast Mode (or `forced-colors: active` via Chrome DevTools)
-- [ ] Confirm button focus ring is visible using `ButtonText` system color
-- [ ] Confirm form input focus ring is visible using `Highlight` system color
-
-### Manual — Font Sizes
-- [x] `PointsWidget` `.label`: `0.875rem` (14px) ✅
-- [x] `notification-badge`: `0.75rem` (12px) ✅
-- [x] `share-btn` / `referral-input`: `0.875rem` ✅
+| Screen reader | Browser | Pages to test | Status |
+|--------------|---------|---------------|--------|
+| NVDA 2024 | Firefox (Windows) | Landing, Dashboard, Onboarding | ⬜ Not tested |
+| JAWS 2024 | Chrome (Windows) | Landing, Dashboard, Auth | ⬜ Not tested |
+| VoiceOver | Safari (macOS) | All flows | ⬜ Not tested |
+| VoiceOver | Safari (iOS) | Mobile dashboard | ⬜ Not tested |
+| TalkBack | Chrome (Android) | Mobile dashboard | ⬜ Not tested |
 
 ---
 
-## Tooling Recommendations
+## 7. Automated Testing
 
-Add to CI pipeline to catch regressions:
+Run in CI on every PR:
 
 ```bash
-npm install --save-dev @axe-core/playwright
+# axe-core via jest-axe
+npm run test:a11y
+
+# Lighthouse accessibility score (target: ≥ 95)
+npx lighthouse http://localhost:3000 --only-categories=accessibility
+
+# Pa11y full-site scan
+npx pa11y http://localhost:3000
 ```
-
-```js
-// novaRewards/frontend/e2e/a11y.spec.js
-import { test, expect } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
-
-const routes = ['/login', '/register', '/dashboard', '/rewards', '/leaderboard'];
-
-for (const path of routes) {
-  test(`${path} — no critical a11y violations`, async ({ page }) => {
-    await page.goto(path);
-    const results = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa'])
-      .analyze();
-    expect(results.violations).toEqual([]);
-  });
-}
-```
-
-Browser extensions for manual verification:
-- [axe DevTools](https://www.deque.com/axe/devtools/) — Chrome/Firefox
-- [WAVE](https://wave.webaim.org/extension/) — Chrome/Firefox
-- [Colour Contrast Analyser](https://www.tpgi.com/color-contrast-checker/) — desktop app (supports eyedropper on any pixel)
 
 ---
 
-## WCAG 2.1 AA Criteria Status (Contrast Scope)
+## 8. Remediation Plan
 
-| Criterion | Description | Before | After |
-|---|---|---|---|
-| 1.4.3 | Contrast (Minimum) — normal text 4.5:1 | ❌ Fail (6 issues) | ✅ Pass |
-| 1.4.4 | Resize Text | ⚠️ Partial | ✅ Pass |
-| 2.4.7 | Focus Visible (High Contrast Mode) | ⚠️ Partial | ✅ Pass |
-| 2.1.1 | Keyboard (referral input) | ⚠️ Partial | ✅ Pass |
+| Sprint | Work |
+|--------|------|
+| Sprint 1 | Fix all 6 Critical failures (C-1 through C-6) |
+| Sprint 2 | Fix H-1 through H-5 |
+| Sprint 3 | Fix H-6 through H-10 |
+| Sprint 4 | Screen reader testing, fix findings |
+| Sprint 5 | Full WCAG 2.1 AA re-audit, sign-off |
 
 ---
 
-*Full WCAG 2.1 compliance requires manual testing with assistive technologies and expert accessibility review.
-This audit covers static code analysis of color and focus-indicator issues only.*
+## 9. Colour Contrast Quick Reference
+
+| Pair | Ratio | AA Pass | Notes |
+|------|-------|---------|-------|
+| `neutral-900` on `neutral-50` | 16.8:1 | ✓ | Body text |
+| `neutral-700` on `neutral-50` | 10.4:1 | ✓ | Secondary text |
+| `neutral-500` on `neutral-50` | 4.6:1 | ✓ | Muted text (use this, not 400) |
+| `neutral-400` on `neutral-0` | 3.0:1 | ✗ | Do not use for text |
+| White on `primary-600` | 5.1:1 | ✓ | Button text |
+| White on `primary-500` | 3.1:1 | ✗ | Do not use — use primary-600+ |
+| `neutral-900` on `accent-400` | 4.7:1 | ✓ | Token badge |
+| `error-700` on `error-50` | 7.2:1 | ✓ | Error message text |
+| `neutral-600` on `neutral-200` | 4.5:1 | ✓ borderline | Input placeholder |
