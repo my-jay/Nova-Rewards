@@ -1,0 +1,347 @@
+/* =============================================================================
+   Nova Rewards — Design System Tokens
+   Issue: UX-02
+   Last updated: 2026-07-20
+   ============================================================================= */
+
+:root {
+
+  /* ---------------------------------------------------------------------------
+     COLOR SYSTEM
+     --------------------------------------------------------------------------- */
+
+  /* Primary — Stellar blue */
+  --color-primary-50:  #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;   /* base */
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+  --color-primary-950: #172554;
+
+  /* Secondary — Cosmic purple */
+  --color-secondary-50:  #faf5ff;
+  --color-secondary-100: #f3e8ff;
+  --color-secondary-200: #e9d5ff;
+  --color-secondary-300: #d8b4fe;
+  --color-secondary-400: #c084fc;
+  --color-secondary-500: #a855f7;  /* base */
+  --color-secondary-600: #9333ea;
+  --color-secondary-700: #7e22ce;
+  --color-secondary-800: #6b21a8;
+  --color-secondary-900: #581c87;
+  --color-secondary-950: #3b0764;
+
+  /* Accent — Nova gold */
+  --color-accent-50:  #fffbeb;
+  --color-accent-100: #fef3c7;
+  --color-accent-200: #fde68a;
+  --color-accent-300: #fcd34d;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;    /* base */
+  --color-accent-600: #d97706;
+  --color-accent-700: #b45309;
+  --color-accent-800: #92400e;
+  --color-accent-900: #78350f;
+  --color-accent-950: #451a03;
+
+  /* Neutral — slate */
+  --color-neutral-0:   #ffffff;
+  --color-neutral-50:  #f8fafc;
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-200: #e2e8f0;
+  --color-neutral-300: #cbd5e1;
+  --color-neutral-400: #94a3b8;
+  --color-neutral-500: #64748b;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1e293b;
+  --color-neutral-900: #0f172a;
+  --color-neutral-950: #020617;
+
+  /* Status — success */
+  --color-success-50:  #f0fdf4;
+  --color-success-100: #dcfce7;
+  --color-success-200: #bbf7d0;
+  --color-success-500: #22c55e;   /* base */
+  --color-success-600: #16a34a;
+  --color-success-700: #15803d;
+
+  /* Status — warning */
+  --color-warning-50:  #fffbeb;
+  --color-warning-100: #fef3c7;
+  --color-warning-500: #f59e0b;   /* base */
+  --color-warning-600: #d97706;
+  --color-warning-700: #b45309;
+
+  /* Status — error */
+  --color-error-50:  #fef2f2;
+  --color-error-100: #fee2e2;
+  --color-error-200: #fecaca;
+  --color-error-500: #ef4444;     /* base */
+  --color-error-600: #dc2626;
+  --color-error-700: #b91c1c;
+
+  /* Status — info */
+  --color-info-50:  #eff6ff;
+  --color-info-500: #3b82f6;
+  --color-info-600: #2563eb;
+
+  /* Semantic colour aliases */
+  --color-bg-default:   var(--color-neutral-50);
+  --color-bg-surface:   var(--color-neutral-0);
+  --color-bg-subtle:    var(--color-neutral-100);
+  --color-bg-overlay:   rgba(15, 23, 42, 0.6);
+
+  --color-text-default:  var(--color-neutral-900);
+  --color-text-muted:    var(--color-neutral-500);
+  --color-text-subtle:   var(--color-neutral-400);
+  --color-text-inverse:  var(--color-neutral-0);
+  --color-text-link:     var(--color-primary-600);
+  --color-text-link-hover: var(--color-primary-700);
+
+  --color-border-default: var(--color-neutral-200);
+  --color-border-strong:  var(--color-neutral-300);
+  --color-border-focus:   var(--color-primary-500);
+
+  /* ---------------------------------------------------------------------------
+     TYPOGRAPHY
+     --------------------------------------------------------------------------- */
+
+  /* Font families */
+  --font-family-sans:  'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-family-mono:  'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  --font-family-display: 'Inter', var(--font-family-sans);
+
+  /* Font sizes — fluid type scale */
+  --font-size-xs:   0.75rem;    /* 12px */
+  --font-size-sm:   0.875rem;   /* 14px */
+  --font-size-base: 1rem;       /* 16px */
+  --font-size-lg:   1.125rem;   /* 18px */
+  --font-size-xl:   1.25rem;    /* 20px */
+  --font-size-2xl:  1.5rem;     /* 24px */
+  --font-size-3xl:  1.875rem;   /* 30px */
+  --font-size-4xl:  2.25rem;    /* 36px */
+  --font-size-5xl:  3rem;       /* 48px */
+  --font-size-6xl:  3.75rem;    /* 60px */
+
+  /* Font weights */
+  --font-weight-regular:   400;
+  --font-weight-medium:    500;
+  --font-weight-semibold:  600;
+  --font-weight-bold:      700;
+  --font-weight-extrabold: 800;
+
+  /* Line heights */
+  --line-height-none:    1;
+  --line-height-tight:   1.25;
+  --line-height-snug:    1.375;
+  --line-height-normal:  1.5;
+  --line-height-relaxed: 1.625;
+  --line-height-loose:   2;
+
+  /* Letter spacing */
+  --letter-spacing-tighter: -0.05em;
+  --letter-spacing-tight:   -0.025em;
+  --letter-spacing-normal:   0em;
+  --letter-spacing-wide:     0.025em;
+  --letter-spacing-wider:    0.05em;
+  --letter-spacing-widest:   0.1em;
+
+  /* Type hierarchy — semantic aliases */
+  --type-display-size:   var(--font-size-5xl);
+  --type-display-weight: var(--font-weight-extrabold);
+  --type-display-lh:     var(--line-height-tight);
+
+  --type-h1-size:   var(--font-size-4xl);
+  --type-h1-weight: var(--font-weight-bold);
+  --type-h1-lh:     var(--line-height-tight);
+
+  --type-h2-size:   var(--font-size-3xl);
+  --type-h2-weight: var(--font-weight-bold);
+  --type-h2-lh:     var(--line-height-snug);
+
+  --type-h3-size:   var(--font-size-2xl);
+  --type-h3-weight: var(--font-weight-semibold);
+  --type-h3-lh:     var(--line-height-snug);
+
+  --type-h4-size:   var(--font-size-xl);
+  --type-h4-weight: var(--font-weight-semibold);
+  --type-h4-lh:     var(--line-height-normal);
+
+  --type-body-lg-size:   var(--font-size-lg);
+  --type-body-lg-weight: var(--font-weight-regular);
+  --type-body-lg-lh:     var(--line-height-relaxed);
+
+  --type-body-size:   var(--font-size-base);
+  --type-body-weight: var(--font-weight-regular);
+  --type-body-lh:     var(--line-height-normal);
+
+  --type-body-sm-size:   var(--font-size-sm);
+  --type-body-sm-weight: var(--font-weight-regular);
+  --type-body-sm-lh:     var(--line-height-normal);
+
+  --type-caption-size:   var(--font-size-xs);
+  --type-caption-weight: var(--font-weight-medium);
+  --type-caption-lh:     var(--line-height-normal);
+
+  --type-label-size:   var(--font-size-sm);
+  --type-label-weight: var(--font-weight-medium);
+  --type-label-lh:     var(--line-height-none);
+
+  --type-code-size:   var(--font-size-sm);
+  --type-code-family: var(--font-family-mono);
+
+  /* ---------------------------------------------------------------------------
+     SPACING SYSTEM  (4px base grid)
+     --------------------------------------------------------------------------- */
+
+  --space-0:    0;
+  --space-px:   1px;
+  --space-0-5:  0.125rem;   /* 2px  */
+  --space-1:    0.25rem;    /* 4px  */
+  --space-1-5:  0.375rem;   /* 6px  */
+  --space-2:    0.5rem;     /* 8px  */
+  --space-2-5:  0.625rem;   /* 10px */
+  --space-3:    0.75rem;    /* 12px */
+  --space-3-5:  0.875rem;   /* 14px */
+  --space-4:    1rem;       /* 16px */
+  --space-5:    1.25rem;    /* 20px */
+  --space-6:    1.5rem;     /* 24px */
+  --space-7:    1.75rem;    /* 28px */
+  --space-8:    2rem;       /* 32px */
+  --space-9:    2.25rem;    /* 36px */
+  --space-10:   2.5rem;     /* 40px */
+  --space-11:   2.75rem;    /* 44px */
+  --space-12:   3rem;       /* 48px */
+  --space-14:   3.5rem;     /* 56px */
+  --space-16:   4rem;       /* 64px */
+  --space-20:   5rem;       /* 80px */
+  --space-24:   6rem;       /* 96px */
+  --space-28:   7rem;       /* 112px */
+  --space-32:   8rem;       /* 128px */
+
+  /* Semantic spacing aliases */
+  --space-section-y-mobile:  var(--space-12);   /* 48px */
+  --space-section-y-tablet:  var(--space-16);   /* 64px */
+  --space-section-y-desktop: var(--space-24);   /* 96px */
+
+  --space-container-x-mobile:  var(--space-4);    /* 16px */
+  --space-container-x-tablet:  var(--space-8);    /* 32px */
+  --space-container-x-desktop: var(--space-16);   /* 64px */
+
+  --space-card-padding-sm: var(--space-4);
+  --space-card-padding-md: var(--space-6);
+  --space-card-padding-lg: var(--space-8);
+
+  --space-stack-xs: var(--space-1);
+  --space-stack-sm: var(--space-2);
+  --space-stack-md: var(--space-4);
+  --space-stack-lg: var(--space-8);
+  --space-stack-xl: var(--space-16);
+
+  --space-inline-xs: var(--space-1);
+  --space-inline-sm: var(--space-2);
+  --space-inline-md: var(--space-4);
+  --space-inline-lg: var(--space-6);
+
+  /* ---------------------------------------------------------------------------
+     BORDER RADIUS
+     --------------------------------------------------------------------------- */
+
+  --radius-none:  0;
+  --radius-sm:    0.25rem;   /* 4px  */
+  --radius-md:    0.375rem;  /* 6px  */
+  --radius-lg:    0.5rem;    /* 8px  */
+  --radius-xl:    0.75rem;   /* 12px */
+  --radius-2xl:   1rem;      /* 16px */
+  --radius-3xl:   1.5rem;    /* 24px */
+  --radius-full:  9999px;
+
+  /* ---------------------------------------------------------------------------
+     SHADOWS
+     --------------------------------------------------------------------------- */
+
+  --shadow-sm:  0 1px 2px 0 rgba(0,0,0,0.05);
+  --shadow-md:  0 4px 6px -1px rgba(0,0,0,0.10), 0 2px 4px -2px rgba(0,0,0,0.10);
+  --shadow-lg:  0 10px 15px -3px rgba(0,0,0,0.10), 0 4px 6px -4px rgba(0,0,0,0.10);
+  --shadow-xl:  0 20px 25px -5px rgba(0,0,0,0.10), 0 8px 10px -6px rgba(0,0,0,0.10);
+  --shadow-2xl: 0 25px 50px -12px rgba(0,0,0,0.25);
+  --shadow-inner: inset 0 2px 4px 0 rgba(0,0,0,0.05);
+
+  /* Card hover shadow */
+  --shadow-card-hover: 0 8px 24px rgba(59, 130, 246, 0.15);
+
+  /* ---------------------------------------------------------------------------
+     BREAKPOINTS  (used in JS/Tailwind config, documented here for reference)
+     --------------------------------------------------------------------------- */
+
+  /* --breakpoint-sm:  640px  */
+  /* --breakpoint-md:  768px  */
+  /* --breakpoint-lg:  1024px */
+  /* --breakpoint-xl:  1280px */
+  /* --breakpoint-2xl: 1536px */
+
+  /* ---------------------------------------------------------------------------
+     Z-INDEX SCALE
+     --------------------------------------------------------------------------- */
+
+  --z-below:    -1;
+  --z-base:      0;
+  --z-raised:   10;
+  --z-dropdown: 100;
+  --z-sticky:   200;
+  --z-overlay:  300;
+  --z-modal:    400;
+  --z-toast:    500;
+  --z-tooltip:  600;
+
+  /* ---------------------------------------------------------------------------
+     ICON SIZES
+     --------------------------------------------------------------------------- */
+
+  --icon-size-xs:  12px;
+  --icon-size-sm:  16px;
+  --icon-size-md:  20px;
+  --icon-size-lg:  24px;
+  --icon-size-xl:  32px;
+  --icon-size-2xl: 40px;
+  --icon-size-3xl: 48px;
+
+}
+
+/* ---------------------------------------------------------------------------
+   DARK MODE OVERRIDES
+   --------------------------------------------------------------------------- */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg-default:  var(--color-neutral-900);
+    --color-bg-surface:  var(--color-neutral-800);
+    --color-bg-subtle:   var(--color-neutral-700);
+
+    --color-text-default: var(--color-neutral-50);
+    --color-text-muted:   var(--color-neutral-400);
+    --color-text-subtle:  var(--color-neutral-500);
+
+    --color-border-default: var(--color-neutral-700);
+    --color-border-strong:  var(--color-neutral-600);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   REDUCED MOTION
+   --------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
