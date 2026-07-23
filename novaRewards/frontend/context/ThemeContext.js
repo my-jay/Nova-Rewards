@@ -1,10 +1,21 @@
 /**
- * Thin shim so existing consumers of useTheme() / ThemeProvider from this
- * module continue to work after migrating to next-themes.
+ * ThemeContext — integrates with useThemeStore (Zustand) for dark mode persistence.
+ * Re-exports useTheme from the store for backward compatibility.
  */
-export { useTheme } from 'next-themes';
+'use client';
 
-// No-op provider — next-themes ThemeProvider is wired in _app.js.
-export function ThemeProvider({ children }) {
-  return children;
+import { useEffect } from 'react';
+import { useThemeStore } from '../store/themeStore';
+
+export { useThemeStore as useTheme };
+
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const syncWithSystem = useThemeStore((state) => state.syncWithSystem);
+
+  useEffect(() => {
+    // On mount, sync with system preference and set up listener
+    syncWithSystem();
+  }, [syncWithSystem]);
+
+  return <>{children}</>;
 }
